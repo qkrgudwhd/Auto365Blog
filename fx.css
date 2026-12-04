@@ -1,0 +1,63 @@
+/* fx.css — 모든 쪽 공통 움직임·색 (2026-12-04 별님 「트루 컬러 24비트 · 밋밋한 곳에 움직임」)
+   · 색 이음(그라데이션)은 24비트 색을 여러 개 이어 천천히 흐르게 한다
+   · transform · opacity · background-position 만 움직인다 — 휴대폰도 끊기지 않게
+   🔴 움직임이 불편한 분께는 맨 아래에서 전부 끈다 */
+
+@keyframes phjflow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes phjhue{to{filter:hue-rotate(360deg)}}
+@keyframes phjin{from{opacity:0}to{opacity:1}}
+@keyframes phjspin{to{transform:rotate(360deg)}}
+
+/* 쪽이 바뀔 때 부드럽게 나타난다 */
+body{animation:phjin .45s ease-out both}
+
+/* ── 따라오는 빛 고리 (큰 커서) ── */
+.phj-ring{position:fixed;left:0;top:0;width:44px;height:44px;border-radius:50%;
+  pointer-events:none;z-index:2147483001;opacity:0;
+  transition:opacity .25s ease,transform .12s ease-out;will-change:transform}
+.phj-ring.on{opacity:1}
+.phj-ring::before{content:"";position:absolute;inset:0;border-radius:50%;padding:3px;
+  background:conic-gradient(from 0deg,#ff2d55,#ff9f0a,#ffd60a,#30d158,#0ad1c8,#0a84ff,#5e5ce6,#bf5af2,#ff2d55);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  animation:phjspin 2.4s linear infinite}
+.phj-ring::after{content:"";position:absolute;inset:-10px;border-radius:50%;
+  background:radial-gradient(circle,rgba(191,90,242,.30),rgba(10,132,255,.14) 45%,transparent 70%);
+  animation:phjhue 6s linear infinite}
+
+/* ── 읽은 만큼 차는 무지개 줄 ── */
+.phj-prog{position:fixed;top:0;left:0;right:0;height:4px;z-index:2147482999;pointer-events:none;
+  transform-origin:0 50%;transform:scaleX(0);
+  background:linear-gradient(90deg,#ff2d55,#ff9f0a,#ffd60a,#30d158,#0ad1c8,#0a84ff,#5e5ce6,#bf5af2,#ff2d55);
+  background-size:200% 100%;animation:phjflow 6s linear infinite;
+  box-shadow:0 0 12px rgba(191,90,242,.55)}
+
+/* ── 흔한 단추·제목 숫자에 흐르는 색 ── */
+.btn.grad,.nav .apply,.sec-head .num,.sell .n{
+  background-image:linear-gradient(120deg,#7c3aed,#2563eb,#06b6d4,#ec4899,#7c3aed) !important;
+  background-size:300% 300% !important;animation:phjflow 7s ease infinite}
+.sec-head .num{box-shadow:0 8px 22px rgba(124,58,237,.35)}
+
+/* ── 카드: 손을 올리면 테두리에 무지개 빛 ── */
+.panel,.week,.app,.rev,.sell .it{position:relative}
+.panel::before,.week::before,.app::before,.rev::before,.sell .it::before{
+  content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2px;pointer-events:none;
+  background:linear-gradient(120deg,#ff2d55,#ff9f0a,#30d158,#0a84ff,#bf5af2,#ff2d55);
+  background-size:300% 300%;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  opacity:0;transition:opacity .35s ease;animation:phjflow 5s linear infinite}
+.panel:hover::before,.week:hover::before,.app:hover::before,.rev:hover::before,.sell .it:hover::before{opacity:1}
+.sell .it{transition:transform .28s cubic-bezier(.22,.61,.36,1),box-shadow .28s ease}
+.sell .it:hover{transform:translateY(-4px);box-shadow:0 18px 44px rgba(76,29,149,.16)}
+
+/* ── 바닥글: 위쪽에 흐르는 무지개 선 ── */
+footer{position:relative}
+footer::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;
+  background:linear-gradient(90deg,#ff2d55,#ff9f0a,#ffd60a,#30d158,#0ad1c8,#0a84ff,#5e5ce6,#bf5af2,#ff2d55);
+  background-size:200% 100%;animation:phjflow 8s linear infinite}
+
+@media (prefers-reduced-motion: reduce){
+  body,.phj-prog,.phj-ring,.phj-ring::before,.phj-ring::after,.btn.grad,.nav .apply,.sec-head .num,.sell .n,
+  .panel::before,.week::before,.app::before,.rev::before,.sell .it::before,footer::before{animation:none !important}
+}
