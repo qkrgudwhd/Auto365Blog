@@ -47,6 +47,8 @@ body{animation:phjin .45s ease-out both}
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
   -webkit-mask-composite:xor;mask-composite:exclude;
   opacity:0;transition:opacity .35s ease;animation:phjflow 5s linear infinite}
+/* 주차 카드는 왼쪽 굵은 띠(6px)가 있어 무지개 테두리를 그 바깥 끝에 맞춘다 */
+.week::before{left:-6px}
 .panel:hover::before,.week:hover::before,.app:hover::before,.rev:hover::before,.sell .it:hover::before{opacity:1}
 .sell .it{transition:transform .28s cubic-bezier(.22,.61,.36,1),box-shadow .28s ease}
 .sell .it:hover{transform:translateY(-4px);box-shadow:0 18px 44px rgba(76,29,149,.16)}
