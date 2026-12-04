@@ -366,6 +366,15 @@
   .prof li{margin:8px 0}
 
   /* 책 */
+  /* 강사가 강조하는 5가지 (2026-12-04) */
+  .sell{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:22px}
+  .sell .it{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+            padding:22px 24px;box-shadow:var(--shadow);display:flex;gap:16px;align-items:flex-start}
+  .sell .n{flex:0 0 auto;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+           background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;font-weight:800;font-size:20px}
+  .sell h4{margin:2px 0 6px;font-size:21px;line-height:1.45;color:var(--ink)}
+  .sell p{margin:0;font-size:18px;color:var(--muted);line-height:1.7}
+  @media (max-width:640px){.sell{grid-template-columns:1fr}.sell .it{padding:18px}}
   .books{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin-top:24px}
   .book{display:block;transition:.25s}
   .book:hover{transform:translateY(-7px)}
@@ -873,6 +882,15 @@
             <b style="color:var(--brand)">어디서 막히는지를 압니다.</b> 그래서 그 지점부터 설계했습니다.</p>
         </div>
       </div>
+    </div>
+
+    <h3 style="font-size:26px;margin:36px 0 4px">이 강의가 다른 다섯 가지</h3>
+    <div class="sell">
+      <div class="it"><div class="n">1</div><div><h4>초보자와 시니어도 바로 따라 하는 원클릭 자동화</h4><p>복잡한 코딩이나 전문 지식 없이, 클릭 몇 번으로 블로그·SNS·전자책 발행까지 끝까지 해냅니다.</p></div></div>
+      <div class="it"><div class="n">2</div><div><h4>24시간 멈추지 않는 멀티채널 자동 파이프라인</h4><p>네이버 블로그·티스토리·구글 블로거·워드프레스·유튜브 쇼츠까지, 한 번에 콘텐츠를 만들고 내보내는 실전형 자동화입니다.</p></div></div>
+      <div class="it"><div class="n">3</div><div><h4>224권 출판 완료 · 135권 제작 중인 실전 레퍼런스</h4><p>이론이 아니라, 직접 만든 AI 자동화 프로그램(Auto365Blog·e_book_maker 등)으로 실제 서점 유통과 출판을 해냈습니다.</p></div></div>
+      <div class="it"><div class="n">4</div><div><h4>30년 넘는 IT 현장 경험과 AI 교육의 결합</h4><p>오랜 IT 실무·강의 노하우와 평생교육사 전문성으로, 수강생 눈높이에 맞춰 1:1로 붙어서 막힌 곳을 풀어 드립니다.</p></div></div>
+      <div class="it"><div class="n">5</div><div><h4>나만의 지식 자산화 — 원소스 멀티유즈</h4><p>매일 쓰는 블로그 글과 SNS 콘텐츠가 흩어지지 않고, ISBN이 붙은 내 종이책(POD)·전자책으로 출간됩니다.</p></div></div>
     </div>
 
     <h3 style="font-size:26px;margin:36px 0 4px">이 프로그램으로 만든 책들</h3>
